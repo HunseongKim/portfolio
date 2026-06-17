@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>김성훈 — Technical Artist Portfolio</title>
+    <!-- ─────────────────────────────────────────────────────────
+  컨셉: "돔 안의 동심" — 광활한 몰입(다크/돔)과
+  아기자기한 셀 셰이딩(라이트/토온), 두 세계가 한 사이트에.
+  사용법: "이름", 프로젝트, 링크(href="#")를 교체. 검색: TODO
+────────────────────────────────────────────────────────── -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,640&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ───────── 디자인 토큰 ─────────
+   두 세계가 같은 팔레트를 공유한다:
+   낮(paper) = 동심의 세계 / 밤(night) = 몰입의 세계 */
+      :root {
+        --paper: #eceaf2;
+        --paper-soft: #f6f5fa;
+        --ink: #221f33;
+        --ink-60: rgba(34, 31, 51, 0.62);
+        --night: #1c1930; /* 돔 내부의 어둠 */
+        --night-2: #2b2547;
+        --night-line: #3d3660;
+        --star: rgba(246, 245, 250, 0.92);
+        --paper-on-night: #f6f5fa;
+        --dim-on-night: rgba(246, 245, 250, 0.62);
+        --coral: #ef5b4c;
+        --coral-deep: #c73e33;
+        --mint: #38c0a8;
+        --lemon: #ffd64d;
+        --cel: #c9c5de; /* 낮의 하드 섀도 */
+        --cel-night: #0f0d1e; /* 밤의 하드 섀도 */
+        --line: 2px solid var(--ink);
+        --radius: 14px;
+        --font-disp-en: "Fraunces", serif;
+        --font-disp-ko: "Gowun Batang", serif;
+        --font-body: "IBM Plex Sans KR", sans-serif;
+        --font-mono: "IBM Plex Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+      ::selection {
+        background: var(--lemon);
+        color: var(--ink);
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--coral);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      img,
+      svg,
+      canvas {
+        display: block;
+        max-width: 100%;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ───────── 공통 부품 ───────── */
+      .cel {
+        background: var(--paper-soft);
+        border: var(--line);
+        border-radius: var(--radius);
+        box-shadow: 8px 8px 0 var(--cel);
+      }
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-60);
+      }
+      .tag {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        padding: 2px 12px;
+        margin: 0 6px 6px 0;
+        background: #fff;
+        box-shadow: 3px 3px 0 var(--cel);
+      }
+      h2.sec-title {
+        font-family: var(--font-disp-ko);
+        font-weight: 700;
+        font-size: clamp(26px, 4vw, 36px);
+        line-height: 1.35;
+        margin: 10px 0 8px;
+      }
+      .sec-head {
+        margin-bottom: 36px;
+      }
+      .sec-head p {
+        color: var(--ink-60);
+        max-width: 560px;
+      }
+
+      /* ───────── 헤더 (밤의 세계) ───────── */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--night);
+        border-bottom: 2px solid var(--ink);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .logo {
+        font-family: var(--font-disp-en);
+        font-weight: 640;
+        font-size: 20px;
+        text-decoration: none;
+        color: var(--paper-on-night);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo .dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--coral);
+        border: 2px solid var(--paper-on-night);
+        box-shadow: 0 0 12px rgba(239, 91, 76, 0.55);
+      }
+      nav ul {
+        display: flex;
+        gap: 4px;
+        list-style: none;
+      }
+      nav a {
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--paper-on-night);
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        transition: all 0.15s ease;
+      }
+      nav a:hover {
+        border-color: var(--paper-on-night);
+        background: rgba(246, 245, 250, 0.08);
+      }
+
+      /* ───────── 히어로: 돔 내부 (full-bleed) ───────── */
+      .hero {
+        position: relative;
+        background: linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
+        color: var(--paper-on-night);
+        overflow: hidden;
+      }
+      #dome {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: crosshair;
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        pointer-events: none;
+        padding: 96px 24px 150px;
+        max-width: 1080px;
+        margin: 0 auto;
+      }
+      .hero-inner .eyebrow {
+        color: var(--dim-on-night);
+        margin-bottom: 18px;
+      }
+      .hero h1 {
+        font-family: var(--font-disp-ko);
+        font-weight: 700;
+        font-size: clamp(34px, 5.2vw, 56px);
+        line-height: 1.42;
+        margin-bottom: 22px;
+        max-width: 620px;
+      }
+      .hero h1 .hl {
+        position: relative;
+        white-space: nowrap;
+      }
+      .hero h1 .hl::after {
+        content: "";
+        position: absolute;
+        left: -2px;
+        right: -2px;
+        bottom: 5px;
+        height: 0.4em;
+        z-index: -1;
+        border-radius: 3px;
+        background: var(--mint);
+        opacity: 0.38;
+      }
+      .hero h1 .hl-lemon::after {
+        background: var(--lemon);
+        opacity: 0.34;
+      }
+      .hero p.lede {
+        color: var(--dim-on-night);
+        max-width: 470px;
+        margin-bottom: 32px;
+      }
+      .hero-cta {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        pointer-events: auto;
+      }
+      .btn {
+        display: inline-block;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 15px;
+        padding: 13px 26px;
+        border: var(--line);
+        border-radius: 999px;
+        background: var(--coral);
+        color: #fff;
+        box-shadow: 5px 5px 0 var(--cel-night);
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+      .btn:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 8px 8px 0 var(--cel-night);
+      }
+      .btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--cel-night);
+      }
+      .btn.ghost {
+        background: var(--night-2);
+        color: var(--paper-on-night);
+        border-color: var(--paper-on-night);
+      }
+      .hero-hint {
+        position: absolute;
+        right: 28px;
+        bottom: 84px;
+        z-index: 1;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--dim-on-night);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .hero-hint::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--mint);
+        box-shadow: 0 0 8px var(--mint);
+      }
+
+      /* 돔 → 종이 세계로 내려오는 곡면 디바이더 */
+      .dome-edge {
+        display: block;
+        width: 100%;
+        height: 90px;
+        margin-top: -2px;
+      }
+      .dome-edge path {
+        fill: var(--night-2);
+      }
+      .dome-edge-flip {
+        transform: scaleY(-1);
+        margin: 0 0 -2px;
+      }
+      .dome-edge-flip path {
+        fill: var(--night);
+      }
+
+      /* ───────── 두 세계 스트립 ───────── */
+      .worlds {
+        padding: 64px 0 8px;
+      }
+      .worlds-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+      }
+      .world {
+        border: var(--line);
+        border-radius: var(--radius);
+        padding: 28px 28px 24px;
+        position: relative;
+        overflow: hidden;
+      }
+      .world h3 {
+        font-family: var(--font-disp-ko);
+        font-size: 22px;
+        font-weight: 700;
+        margin: 8px 0 10px;
+      }
+      .world p {
+        font-size: 14.5px;
+        margin-bottom: 16px;
+      }
+      .world-night {
+        background:
+          radial-gradient(circle at 82% 18%, rgba(56, 192, 168, 0.18), transparent 46%),
+          var(--night);
+        color: var(--paper-on-night);
+        box-shadow: 8px 8px 0 var(--cel-night);
+      }
+      .world-night .eyebrow {
+        color: var(--dim-on-night);
+      }
+      .world-night p {
+        color: var(--dim-on-night);
+      }
+      .world-night .tag {
+        background: var(--night-2);
+        color: var(--paper-on-night);
+        border-color: var(--paper-on-night);
+        box-shadow: 3px 3px 0 var(--cel-night);
+      }
+      .world-night::before {
+        /* 별 */
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          radial-gradient(circle, var(--star) 1px, transparent 1.6px),
+          radial-gradient(circle, rgba(255, 214, 77, 0.8) 1px, transparent 1.6px),
+          radial-gradient(circle, rgba(246, 245, 250, 0.5) 1px, transparent 1.4px);
+        background-size:
+          140px 90px,
+          220px 150px,
+          90px 70px;
+        background-position:
+          12px 8px,
+          60px 40px,
+          30px 22px;
+        opacity: 0.5;
+      }
+      .world-day {
+        background:
+          radial-gradient(circle at 16% 14%, rgba(255, 214, 77, 0.32), transparent 48%),
+          var(--paper-soft);
+        box-shadow: 8px 8px 0 var(--cel);
+      }
+      .world-day p {
+        color: var(--ink-60);
+      }
+      .worlds-bridge {
+        text-align: center;
+        margin: 30px auto 0;
+        max-width: 560px;
+        font-family: var(--font-disp-ko);
+        font-weight: 700;
+        font-size: 17px;
+        color: var(--ink-60);
+      }
+      .worlds-bridge b {
+        color: var(--ink);
+      }
+
+      /* ───────── 섹션 공통 (낮의 세계) ───────── */
+      section {
+        padding: 72px 0;
+      }
+      #works,
+      #notes,
+      #about {
+        border-top: 0;
+      }
+      #notes,
+      #about {
+        border-top: var(--line);
+      }
+
+      /* ───────── Works ───────── */
+      .works-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+      }
+      .work {
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+      .work:hover {
+        transform: translate(-3px, -3px);
+        box-shadow: 12px 12px 0 var(--cel);
+      }
+      .work .thumb {
+        border-bottom: var(--line);
+        aspect-ratio: 4/3;
+        display: grid;
+        place-items: center;
+      }
+      .work .thumb svg {
+        width: 100%;
+        height: 100%;
+      }
+      .work .body {
+        padding: 20px 22px 24px;
+      }
+      .work h3 {
+        font-family: var(--font-disp-ko);
+        font-size: 19px;
+        font-weight: 700;
+        margin: 6px 0 10px;
+        line-height: 1.45;
+      }
+      .work .pitch {
+        font-size: 14px;
+        color: var(--ink-60);
+        margin-bottom: 14px;
+      }
+      .work .pitch b {
+        color: var(--ink);
+        font-weight: 700;
+      }
+      /* 몰입 계열 카드는 썸네일이 밤 */
+      .thumb-night {
+        background: linear-gradient(180deg, var(--night), var(--night-2));
+      }
+
+      /* ───────── Notes ───────── */
+      .notes {
+        display: flex;
+        flex-direction: column;
+        border: var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--paper-soft);
+        box-shadow: 8px 8px 0 var(--cel);
+      }
+      .note {
+        display: grid;
+        grid-template-columns: 120px 1fr auto;
+        gap: 20px;
+        align-items: baseline;
+        padding: 22px 26px;
+        text-decoration: none;
+        transition: background 0.15s ease;
+      }
+      .note + .note {
+        border-top: var(--line);
+      }
+      .note:hover {
+        background: #fff;
+      }
+      .note time {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--ink-60);
+      }
+      .note h3 {
+        font-family: var(--font-disp-ko);
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+      .note .note-tag {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--coral-deep);
+        white-space: nowrap;
+      }
+      .note p {
+        grid-column: 2/4;
+        font-size: 14px;
+        color: var(--ink-60);
+        margin-top: 2px;
+      }
+
+      /* ───────── About ───────── */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 48px;
+        align-items: start;
+      }
+      .about-text p + p {
+        margin-top: 14px;
+      }
+      .about-text .quote {
+        font-family: var(--font-disp-ko);
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 1.7;
+        padding: 18px 22px;
+        margin: 22px 0 0;
+        background: #fff;
+        border: var(--line);
+        border-radius: var(--radius);
+        box-shadow: 6px 6px 0 var(--cel);
+      }
+      .toolbox {
+        padding: 24px 26px;
+      }
+      .toolbox h3 {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-60);
+        margin-bottom: 16px;
+      }
+      .tool-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 0;
+      }
+      .tool-row + .tool-row {
+        border-top: 1px dashed var(--cel);
+      }
+      .tool-row .name {
+        font-weight: 700;
+        font-size: 14.5px;
+      }
+      .meter {
+        display: flex;
+        gap: 5px;
+      }
+      .meter i {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        border: 2px solid var(--ink);
+        background: #fff;
+      }
+      .meter i.on {
+        background: var(--mint);
+      }
+      .meter i.on-coral {
+        background: var(--coral);
+      }
+
+      /* ───────── 푸터: 다시 돔으로 ───────── */
+      footer {
+        background: linear-gradient(180deg, var(--night) 0%, #14112a 100%);
+        color: var(--paper-on-night);
+        padding: 64px 0 70px;
+        position: relative;
+        overflow: hidden;
+      }
+      footer::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.45;
+        background-image:
+          radial-gradient(circle, var(--star) 1px, transparent 1.6px),
+          radial-gradient(circle, rgba(255, 214, 77, 0.7) 1px, transparent 1.6px);
+        background-size:
+          160px 110px,
+          260px 170px;
+      }
+      .foot {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .foot .eyebrow {
+        color: var(--dim-on-night);
+      }
+      .foot .big {
+        font-family: var(--font-disp-en);
+        font-weight: 640;
+        font-size: clamp(28px, 4vw, 40px);
+        line-height: 1.25;
+      }
+      .foot .big .accent {
+        color: var(--lemon);
+      }
+      .foot .links {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .foot .links a {
+        text-decoration: none;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        border: 2px solid var(--paper-on-night);
+        border-radius: 999px;
+        padding: 8px 18px;
+        background: var(--night-2);
+        color: var(--paper-on-night);
+        box-shadow: 3px 3px 0 var(--cel-night);
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+      .foot .links a:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 var(--cel-night);
+      }
+      .copy {
+        position: relative;
+        margin-top: 34px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--dim-on-night);
+      }
+
+      /* ───────── 반응형 ───────── */
+      @media (max-width: 900px) {
+        .worlds-grid {
+          grid-template-columns: 1fr;
+        }
+        .works-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-inner {
+          padding: 72px 24px 130px;
+        }
+      }
+      @media (max-width: 620px) {
+        nav ul {
+          display: none;
+        }
+        .works-grid {
+          grid-template-columns: 1fr;
+        }
+        .note {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+        .note p {
+          grid-column: 1;
+        }
+        .hero-hint {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <!--이름-->
+        <a class="logo" href="#"
+          ><span class="dot"></span>김성훈<span style="color: var(--lemon)"
+            >_Technical Artist</span
+          ></a
+        >
+        <nav aria-label="주 메뉴">
+          <ul>
+            <li><a href="#works">Works</a></li>
+            <li><a href="#notes">Notes</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ───────── 히어로: 돔 내부. 캔버스가 패럴랙스 별 + 셀 셰이딩 구체를 렌더 ───────── -->
+      <div class="hero" id="top">
+        <canvas
+          id="dome"
+          aria-label="마우스를 따라 시차가 생기는 별과 셀 셰이딩 행성 — 모션 패럴랙스와 툰 렌더링 데모"
+        ></canvas>
+        <div class="hero-inner">
+          <p class="eyebrow">Technical Artist — Immersive × Stylized</p>
+          <h1><span class="hl">몰입</span>, <span class="hl hl-lemon"> 동심</span>.</h1>
+          <p class="lede">
+            사람들이 즐겁게 몰입할 수 있고, 동심의 세계로 들어갈 수 있도록 하는 테크니컬 아티스트가
+            되고싶습니다.
+          </p>
+          <div class="hero-cta">
+            <a class="btn" href="#works">작업 보기</a>
+            <a class="btn ghost" href="#notes">기술 노트 읽기</a>
+          </div>
+        </div>
+        <p class="hero-hint">move — parallax depth + cel shading, realtime</p>
+      </div>
+      <!-- 돔의 곡면을 따라 낮의 세계로 -->
+      <svg class="dome-edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 H1440 V18 Q720,118 0,18 Z" />
+      </svg>
+
+      <!-- ───────── 두 세계 ───────── -->
+      <div class="worlds">
+        <div class="wrap">
+          <div class="worlds-grid">
+            <div class="world world-night">
+              <p class="eyebrow">World 01 — Immersive</p>
+              <h3>광활한 몰입</h3>
+              <p>
+                주변시를 가득 채우는 360° 투영, 몸이 떠오르는 벡션, 워핑과 캘리브레이션. '그 장소에
+                와 있다'는 착각을 수학으로 설계합니다.
+              </p>
+              <div>
+                <span class="tag">Dome Master</span><span class="tag">nDisplay</span
+                ><span class="tag">OpenCV</span>
+              </div>
+            </div>
+            <div class="world world-day">
+              <p class="eyebrow">World 02 — Stylized</p>
+              <h3>아기자기한 동심</h3>
+              <p>
+                3밴드 셀 셰이딩, 또렷한 외곽선, 반짝이는 림 라이트. '그림 같은 3D'의 따뜻한 룩을
+                셰이더로 한 획씩 그립니다.
+              </p>
+              <div>
+                <span class="tag">NPR</span><span class="tag">Toon Shader</span
+                ><span class="tag">GLSL</span>
+              </div>
+            </div>
+          </div>
+          <p class="worlds-bridge">
+            둘을 이용한 제 목표는 하나입니다. — <b>"사람들에게 기쁨과 놀라움을 주는 것"</b>
+          </p>
+        </div>
+      </div>
+
+      <!-- ───────── Works ───────── -->
+      <section id="works">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="eyebrow">Selected Works</p>
+            <h2 class="sec-title">결과만이 아니라, 과정까지.</h2>
+            <p>모든 작업은 「어떤 문제를 → 어떻게 풀었는지」 브레이크다운과 함께 정리합니다.</p>
+          </div>
+
+          <div class="works-grid">
+            <!-- TODO: 프로젝트 1 -->
+            <a class="cel work" href="#">
+              <div class="thumb" style="background: #fbe9e4">
+                <svg viewBox="0 0 200 150" role="img" aria-label="셀 셰이딩 구체 일러스트">
+                  <circle
+                    cx="100"
+                    cy="75"
+                    r="46"
+                    fill="#EF5B4C"
+                    stroke="#221F33"
+                    stroke-width="3"
+                  />
+                  <path d="M100 29 a46 46 0 0 1 0 92 a60 38 0 0 0 0 -92" fill="#8A3D63" />
+                  <circle
+                    cx="84"
+                    cy="60"
+                    r="11"
+                    fill="#FFD64D"
+                    stroke="#221F33"
+                    stroke-width="2.5"
+                  />
+                  <circle cx="100" cy="75" r="46" fill="none" stroke="#221F33" stroke-width="3" />
+                  <path
+                    d="M30 122 q70 18 140 0"
+                    stroke="#C9C5DE"
+                    stroke-width="6"
+                    fill="none"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="body">
+                <p class="eyebrow">NPR Shader</p>
+                <h3>3-밴드 툰 셰이더 스터디</h3>
+                <p class="pitch">
+                  <b>문제</b> — 포켓몬풍의 '그림 같은' 음영을 실시간으로. <b>접근</b> — N·L 양자화 +
+                  림 라이트 + 외곽선 패스를 GLSL로 구현.
+                </p>
+                <div>
+                  <span class="tag">GLSL</span><span class="tag">Unity URP</span
+                  ><span class="tag">Breakdown</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- TODO: 프로젝트 2 (몰입 계열 — 밤 썸네일) -->
+            <a class="cel work" href="#">
+              <div class="thumb thumb-night">
+                <svg viewBox="0 0 200 150" role="img" aria-label="돔 프로젝션 일러스트">
+                  <circle cx="36" cy="30" r="1.6" fill="#F6F5FA" />
+                  <circle cx="166" cy="22" r="1.4" fill="#FFD64D" />
+                  <circle cx="120" cy="14" r="1.2" fill="#F6F5FA" opacity=".7" />
+                  <circle cx="62" cy="16" r="1.2" fill="#38C0A8" />
+                  <path
+                    d="M40 118 a60 60 0 0 1 120 0 z"
+                    fill="#2B2547"
+                    stroke="#F6F5FA"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M58 118 a42 42 0 0 1 84 0 M76 118 a24 24 0 0 1 48 0"
+                    fill="none"
+                    stroke="#3D3660"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M100 58 L100 118 M70 70 L100 118 M130 70 L100 118"
+                    stroke="#EF5B4C"
+                    stroke-width="2.5"
+                  />
+                  <circle
+                    cx="100"
+                    cy="56"
+                    r="7"
+                    fill="#FFD64D"
+                    stroke="#F6F5FA"
+                    stroke-width="2.5"
+                  />
+                </svg>
+              </div>
+              <div class="body">
+                <p class="eyebrow">Immersive</p>
+                <h3>돔 프로젝션 워핑 스터디</h3>
+                <p class="pitch">
+                  <b>문제</b> — 평면 영상을 구면에 왜곡 없이. <b>접근</b> — fisheye / dome master
+                  좌표 변환을 셰이더로 구현하고 반구 메시에서 검증.
+                </p>
+                <div>
+                  <span class="tag">OpenGL</span><span class="tag">Projection Math</span
+                  ><span class="tag">WIP</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- TODO: 프로젝트 3 (몰입 계열 — 밤 썸네일) -->
+            <a class="cel work" href="#">
+              <div class="thumb thumb-night">
+                <svg
+                  viewBox="0 0 200 150"
+                  role="img"
+                  aria-label="카메라 트래킹 노드 그래프 일러스트"
+                >
+                  <circle cx="30" cy="22" r="1.5" fill="#F6F5FA" />
+                  <circle cx="170" cy="36" r="1.3" fill="#FFD64D" />
+                  <circle cx="148" cy="16" r="1.2" fill="#F6F5FA" opacity=".7" />
+                  <rect
+                    x="22"
+                    y="40"
+                    width="52"
+                    height="30"
+                    rx="8"
+                    fill="#2B2547"
+                    stroke="#F6F5FA"
+                    stroke-width="3"
+                  />
+                  <rect
+                    x="22"
+                    y="92"
+                    width="52"
+                    height="30"
+                    rx="8"
+                    fill="#2B2547"
+                    stroke="#F6F5FA"
+                    stroke-width="3"
+                  />
+                  <rect
+                    x="124"
+                    y="64"
+                    width="56"
+                    height="32"
+                    rx="8"
+                    fill="#38C0A8"
+                    stroke="#221F33"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M74 55 C100 55 100 76 124 78 M74 107 C100 107 100 88 124 86"
+                    stroke="#F6F5FA"
+                    stroke-width="3"
+                    fill="none"
+                  />
+                  <circle cx="48" cy="55" r="5" fill="#EF5B4C" stroke="#F6F5FA" stroke-width="2" />
+                  <circle cx="48" cy="107" r="5" fill="#FFD64D" stroke="#F6F5FA" stroke-width="2" />
+                </svg>
+              </div>
+              <div class="body">
+                <p class="eyebrow">Interactive</p>
+                <h3>카메라 트래킹 인터랙티브 월</h3>
+                <p class="pitch">
+                  <b>문제</b> — 관객의 움직임에 반응하는 영상. <b>접근</b> — OpenCV 모션 트래킹
+                  데이터를 TouchDesigner로 보내 실시간 변형.
+                </p>
+                <div>
+                  <span class="tag">OpenCV</span><span class="tag">TouchDesigner</span
+                  ><span class="tag">Python</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── Notes ───────── -->
+      <section id="notes">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="eyebrow">Tech Notes</p>
+            <h2 class="sec-title">궁금한 건 다 기록합니다.</h2>
+            <p>구현 과정의 시행착오, 기술적 궁금증 등 다양한 TA관련 궁금증들을 기록합니다.</p>
+          </div>
+
+          <div class="notes">
+            <!-- TODO: 글 목록 교체 -->
+            <a class="note" href="#">
+              <time datetime="2026-06-02">2026.06.02</time>
+              <h3>돔은 왜 '진짜'처럼 느껴질까 — 현존감의 다섯 가지 조건</h3>
+              <span class="note-tag">#Immersive</span>
+              <p>주변시, 벡션, 투영 정확도, 패럴랙스, 공간 음향. 착각의 해부학.</p>
+            </a>
+            <a class="note" href="#">
+              <time datetime="2026-05-09">2026.05.09</time>
+              <h3>OpenCV 좌표를 TouchDesigner로 — OSC 연동 삽질기</h3>
+              <span class="note-tag">#Interactive</span>
+              <p>카메라 트래킹 데이터를 실시간으로 넘길 때 프레임 싱크가 깨지던 문제와 해결.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── About ───────── -->
+      <section id="about">
+        <div class="wrap about-grid">
+          <div class="about-text">
+            <p class="eyebrow">About</p>
+            <h2 class="sec-title">아트와 코드, 둘 다 모국어로.</h2>
+            <!-- TODO: 자기소개 교체 -->
+            <p>
+              어릴 때부터 지금까지도 재밌게 즐기고있는 포켓몬스터로 동심의 세계에, 우연히 영상으로
+              접한 스피어돔을 통해 관객을 압도하는 몰입에 관련된 일을 좋아하게 되었습니다. openGL
+              렌더링 파이프라인을, openCV로 영상처리를 공부하며 기술로 보이는 것들을 다루는 것에
+              매력을 느꼈고, 테크니컬 아티스트에 흥미를 가지게 되었습니다.
+            </p>
+            <p>
+              일본어(JLPT N2 이상, 회화 가능)로 포켓몬스터의 본고장 일본에서의 활동도 염두해두고
+              있습니다.
+            </p>
+            <p class="quote">
+              "아티스트의 상상을 구현해 많은 사람들에게 기쁨을 주는 것. 그게 제가 하고싶은
+              일입니다."
+            </p>
+          </div>
+
+          <div class="cel toolbox">
+            <h3>Toolbox</h3>
+            <!-- TODO: 숙련도(on 개수) 조정 -->
+            <div class="tool-row">
+              <span class="name">OpenGL / GLSL</span>
+              <span class="meter"
+                ><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i
+              ></span>
+            </div>
+            <div class="tool-row">
+              <span class="name">OpenCV</span>
+              <span class="meter"
+                ><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i
+              ></span>
+            </div>
+            <div class="tool-row">
+              <span class="name">C / C++</span>
+              <span class="meter"
+                ><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i
+              ></span>
+            </div>
+            <div class="tool-row">
+              <span class="name">Unity / URP Shader</span>
+              <span class="meter"
+                ><i class="on-coral on"></i><i class="on-coral on"></i><i></i><i></i><i></i
+              ></span>
+            </div>
+            <div class="tool-row">
+              <span class="name">Unreal / nDisplay</span>
+              <span class="meter"
+                ><i class="on-coral on"></i><i class="on-coral on"></i><i></i><i></i><i></i
+              ></span>
+            </div>
+            <div class="tool-row">
+              <span class="name">TouchDesigner</span>
+              <span class="meter"><i class="on-coral on"></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="tool-row">
+              <span class="name">日本語 (N2+)</span>
+              <span class="meter"
+                ><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i
+              ></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 낮의 세계에서 다시 돔으로 올라가는 곡면 -->
+    <svg
+      class="dome-edge dome-edge-flip"
+      viewBox="0 0 1440 90"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d="M0,0 H1440 V18 Q720,118 0,18 Z" />
+    </svg>
+
+    <!-- ───────── 푸터 / Contact ───────── -->
+    <footer id="contact">
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 10px">Contact</p>
+            <p class="big">
+              Let's build worlds —<br /><span class="accent">vast</span> or
+              <span class="accent">adorable</span>.
+            </p>
+          </div>
+          <div class="links">
+            <!-- TODO: 링크 교체 -->
+            <a href="#">GitHub</a>
+            <a href="#">ArtStation</a>
+            <a href="#">X / Twitter</a>
+            <a href="mailto:you@example.com">Email</a>
+          </div>
+        </div>
+        <p class="copy">© 2026 이름 — built with one HTML file &amp; a tiny software rasterizer.</p>
+      </div>
+    </footer>
+
+    <script>
+      /* ─────────────────────────────────────────────
+   히어로 시그니처: "돔 안의 동심"
+   - 3겹 별 레이어 = 모션 패럴랙스 (몰입의 원리: 깊이 단서)
+   - 셀 셰이딩 행성 = 3밴드 토온 렌더 (동심의 원리: NPR)
+   마우스 하나가 두 세계를 동시에 움직인다.
+──────────────────────────────────────────── */
+      (function () {
+        const cv = document.getElementById("dome");
+        const ctx = cv.getContext("2d");
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ----- 셀 셰이딩 행성: 오프스크린 저해상도 래스터 ----- */
+        const PS = 120;
+        const off = document.createElement("canvas");
+        off.width = off.height = PS;
+        const octx = off.getContext("2d");
+        const img = octx.createImageData(PS, PS);
+        const data = img.data;
+        const C = {
+          lit: [255, 138, 117],
+          base: [239, 91, 76],
+          shadow: [138, 61, 99],
+          spec: [255, 243, 201],
+          rim: [255, 214, 77],
+          line: [34, 31, 51],
+        };
+        function renderPlanet(lx, ly) {
+          const R = PS * 0.4,
+            c0 = PS / 2;
+          const LZ = 0.72,
+            len = Math.hypot(lx, ly, LZ);
+          const Lx = lx / len,
+            Ly = ly / len,
+            Lz = LZ / len;
+          for (let y = 0; y < PS; y++)
+            for (let x = 0; x < PS; x++) {
+              const i = (y * PS + x) * 4,
+                dx = (x - c0) / R,
+                dy = (y - c0) / R,
+                d2 = dx * dx + dy * dy;
+              if (d2 > 1) {
+                data[i + 3] = 0;
+                continue;
+              }
+              const nz = Math.sqrt(1 - d2),
+                ndl = dx * Lx + -dy * Ly + nz * Lz;
+              let col;
+              if (nz < 0.18) col = C.line;
+              else if (nz < 0.3 && ndl < 0.45) col = C.rim;
+              else if (ndl > 0.93) col = C.spec;
+              else if (ndl > 0.55) col = C.lit;
+              else if (ndl > 0.12) col = C.base;
+              else col = C.shadow;
+              data[i] = col[0];
+              data[i + 1] = col[1];
+              data[i + 2] = col[2];
+              data[i + 3] = 255;
+            }
+          octx.putImageData(img, 0, 0);
+        }
+
+        /* ----- 별 필드: 깊이를 가진 3개 레이어 ----- */
+        let W = 0,
+          H = 0,
+          stars = [];
+        const STAR_COLORS = [
+          "rgba(246,245,250,",
+          "rgba(255,214,77,",
+          "rgba(56,192,168,",
+          "rgba(239,91,76,",
+        ];
+        function buildStars() {
+          stars = [];
+          const layers = [
+            { depth: 0.25, n: Math.round((W * H) / 26000), rMax: 1.1 }, // 먼 별: 거의 안 움직임
+            { depth: 0.55, n: Math.round((W * H) / 34000), rMax: 1.6 },
+            { depth: 1.0, n: Math.round((W * H) / 46000), rMax: 2.3 }, // 가까운 별: 많이 움직임
+          ];
+          layers.forEach((L) => {
+            for (let i = 0; i < L.n; i++) {
+              stars.push({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                r: 0.5 + Math.random() * L.rMax,
+                depth: L.depth,
+                c: STAR_COLORS[Math.random() < 0.82 ? 0 : 1 + Math.floor(Math.random() * 3)],
+                tw: Math.random() * Math.PI * 2,
+              });
+            }
+          });
+        }
+        function resize() {
+          const r = cv.parentElement.getBoundingClientRect();
+          const dpr = Math.min(devicePixelRatio || 1, 2);
+          W = r.width;
+          H = r.height;
+          cv.width = W * dpr;
+          cv.height = H * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          buildStars();
+        }
+        addEventListener("resize", resize);
+        resize();
+
+        /* ----- 상태: 마우스 = 시점이자 광원 ----- */
+        let mx = 0.62,
+          my = 0.4,
+          tx = mx,
+          ty = my,
+          t = 0,
+          hasInput = false;
+        function planetPos() {
+          const small = W < 700;
+          return {
+            x: small ? W * 0.78 : W * 0.74,
+            y: small ? H * 0.2 : H * 0.42,
+            r: small ? Math.min(60, W * 0.14) : Math.min(150, W * 0.155, H * 0.3),
+          };
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, W, H);
+          const px = (mx - 0.5) * 2,
+            py = (my - 0.5) * 2;
+
+          /* 별: 레이어 깊이에 비례한 패럴랙스 오프셋 */
+          for (const s of stars) {
+            const ox = -px * s.depth * 34;
+            const oy = -py * s.depth * 22;
+            let x = (s.x + ox) % W;
+            if (x < 0) x += W;
+            let y = (s.y + oy) % H;
+            if (y < 0) y += H;
+            const a = reduced ? 0.8 : 0.55 + 0.45 * Math.sin(t * 1.4 + s.tw);
+            ctx.fillStyle = s.c + a * (0.5 + 0.5 * s.depth) + ")";
+            ctx.beginPath();
+            ctx.arc(x, y, s.r, 0, 6.2832);
+            ctx.fill();
+          }
+
+          /* 돔 그리드: 바닥의 곡면 라인 (희미하게) */
+          const p = planetPos();
+          ctx.strokeStyle = "rgba(61,54,96,.55)";
+          ctx.lineWidth = 1.5;
+          for (let i = 1; i <= 3; i++) {
+            const ry = H * 0.16 * i,
+              off2 = -py * 8 * i;
+            ctx.beginPath();
+            ctx.ellipse(W / 2 - px * 10 * i, H + off2, W * 0.62 * i, ry, 0, Math.PI, 0);
+            ctx.stroke();
+          }
+
+          /* 셀 셰이딩 행성: 광원 = 마우스 방향 */
+          const lx = (mx * W - p.x) / p.r,
+            ly = -((my * H - p.y) / p.r);
+          renderPlanet(
+            Math.max(-1.2, Math.min(1.2, lx * 0.8 || 0.55)),
+            Math.max(-1.2, Math.min(1.2, ly * 0.8 || -0.45)),
+          );
+          ctx.imageSmoothingEnabled = false;
+          /* 행성도 가장 가까운 레이어로서 살짝 패럴랙스 */
+          ctx.drawImage(off, p.x - p.r - px * 14, p.y - p.r - py * 10, p.r * 2, p.r * 2);
+        }
+
+        function loop() {
+          if (!hasInput) {
+            t += 0.012;
+            tx = 0.62 + Math.cos(t * 0.5) * 0.1;
+            ty = 0.4 + Math.sin(t * 0.4) * 0.08;
+          } else t += 0.012;
+          mx += (tx - mx) * 0.08;
+          my += (ty - my) * 0.08;
+          draw();
+          if (!reduced) requestAnimationFrame(loop);
+        }
+
+        const hero = cv.parentElement;
+        hero.addEventListener("pointermove", (e) => {
+          const r = hero.getBoundingClientRect();
+          tx = (e.clientX - r.left) / r.width;
+          ty = (e.clientY - r.top) / r.height;
+          hasInput = true;
+          if (reduced) {
+            mx = tx;
+            my = ty;
+            draw();
+          }
+        });
+        hero.addEventListener("pointerleave", () => {
+          hasInput = false;
+        });
+
+        draw();
+        if (!reduced) requestAnimationFrame(loop);
+      })();
+    </script>
+  </body>
+</html>
